@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flip Cards — Dodon Web Skills</title>
+  <link rel="stylesheet" href="card-flip.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background: radial-gradient(ellipse at 75% 4%, #f6f5f2, #e8e6e1 80%);
+      color: #242628;
+      font: 1rem/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    main {
+      width: min(100% - 2 * clamp(1.25rem, 5vw, 4rem), 76rem);
+      margin: auto;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+      gap: clamp(2rem, 6vw, 6rem);
+      align-items: center;
+      padding-block: clamp(2rem, 7vw, 5rem);
+    }
+    h1 {
+      font-size: clamp(4rem, 12vw, 10rem);
+      letter-spacing: -.075em;
+      line-height: .8;
+      margin: 0 0 1.5rem;
+    }
+    h1 span { display: block; }
+    p { margin: 0; max-width: 22rem; }
+    .stage {
+      --rim: 7px;
+      --outer-radius: 34px;
+      display: grid;
+      padding: var(--rim);
+      border: 1px solid #a8aaab;
+      border-radius: var(--outer-radius);
+      background: linear-gradient(130deg, #fff, #f8f8f6 52%, #d2d3d1);
+      box-shadow: 0 15px 25px #25292b22;
+    }
+    .surface {
+      display: grid;
+      place-items: center;
+      min-height: clamp(22rem, 42vw, 34rem);
+      padding: 2rem;
+      border-radius: calc(var(--outer-radius) - var(--rim) - 1px);
+      background: radial-gradient(ellipse at 30% 16%, #eeede9, #cac8c3 88%);
+    }
+    #flip { width: clamp(8rem, 50%, 15rem); --dcf-radius: 5%; rotate: 5deg; }
+    #flip img { width: 100%; height: auto; aspect-ratio: 5 / 7; display: block; border-radius: 5%; }
+    @media (max-width: 42rem) {
+      main { min-height: auto; grid-template-columns: 1fr; }
+      h1 { font-size: clamp(3rem, 12vw, 5rem); line-height: .96; }
+      h1 span { display: inline; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div>
+      <h1>Flip <span>Cards</span></h1>
+      <p>Click, tap, or press Enter or Space to turn the card.</p>
+    </div>
+    <div class="stage">
+      <div class="surface">
+        <button id="flip" type="button" aria-label="Show reverse side">
+          <img src="./media/a.svg" alt="Cobalt wave" width="500" height="700">
+        </button>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { mountCardFlip } from './card-flip.js';
+
+    mountCardFlip({
+      button: document.querySelector('#flip'),
+      front: { src: './media/a.svg', alt: 'Cobalt wave' },
+      back: { src: './media/b.svg', alt: 'Yellow starburst' },
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+.dcf-button {
+  --dcf-radius: 6px;
+  --dcf-thickness: 6px;
+  --dcf-lift: 18px;
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dcf-button:focus-visible { outline: 2px solid #345485; outline-offset: 7px; }
+.dcf-resting { position: relative; display: block; border-radius: var(--dcf-radius); }
+.dcf-turning .dcf-resting { opacity: 0; }
+
+.dcf-flight, .dcf-object, .dcf-shadow, .dcf-face, .dcf-edge {
+  position: absolute;
+  inset: 0;
+}
+
+.dcf-flight { pointer-events: none; }
+.dcf-button::before, .dcf-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: var(--dcf-radius);
+  background: #191c23;
+  filter: blur(7px);
+}
+.dcf-button::before {
+  content: "";
+  opacity: .18;
+  transform: translate(2px, 6px);
+}
+.dcf-turning::before { visibility: hidden; }
+
+@media (pointer: coarse) {
+  .dcf-button { --dcf-lift: 12px; }
+}
+
+.dcf-face {
+  overflow: hidden;
+  border-radius: var(--dcf-radius);
+  background: #e6e5de;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.dcf-edge::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--dcf-edge-inset-y, 2%);
+  left: 50%;
+  width: var(--dcf-thickness);
+  translate: -50% 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #3d3d34, #aba99a 35%, #6b685c 65%, #32332c);
+}
+
+.dcf-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--dcf-fit, fill);
+}
+.dcf-glint {
+  position: absolute;
+  inset: -16% -45%;
+  background: linear-gradient(105deg, transparent 39%, #fff 49%, transparent 59%);
+}
