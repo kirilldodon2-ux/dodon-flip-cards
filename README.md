@@ -51,9 +51,27 @@ Copy `card-flip.js` and `card-flip.css`. Link the stylesheet and mount the compo
 
 Set `--dcf-radius`, `--dcf-thickness`, and `--dcf-lift` on the button to suit the object. Read `aria-pressed` for the current state. For a face containing links or form inputs, use two semantic panels and a separate toggle.
 
-## For AI agents
+## Install and use with agents
 
-Add the repository folder to a client that supports [Agent Skills](https://agentskills.io/specification), or give any coding agent [`SKILL.md`](SKILL.md) as its entry point. The skill links directly to the implementation and the runnable example.
+From your project's root, install the pinned skill into Codex's project skills folder.
+
+```sh
+mkdir -p .agents/skills
+git clone --branch v1.0.0 --depth 1 \
+  https://github.com/kirilldodon2-ux/dodon-flip-cards.git \
+  .agents/skills/dodon-flip-cards
+```
+
+If you downloaded the release ZIP, extract it into `.agents/skills` for a new installation.
+
+```sh
+mkdir -p .agents/skills
+unzip -n dodon-flip-cards.zip -d .agents/skills
+```
+
+In Codex, invoke `$dodon-flip-cards`. For another Agent Skills client, place the whole skill folder in its configured skills directory. For an agent without skill discovery, point it to the local `SKILL.md` and keep its linked files alongside it.
+
+> Use the Dodon Flip Cards skill to add a two-sided print card to this page. Reuse my project's artwork and styles. Verify click, tap, Enter, Space, and reduced motion.
 
 ## License
 
