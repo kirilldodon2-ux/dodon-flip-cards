@@ -68,7 +68,7 @@ From your project's root, install the pinned skill into Codex's project skills f
 
 ```sh
 mkdir -p .agents/skills
-git clone --branch v1.0.0 --depth 1 \
+git clone --branch v1.1.0 --depth 1 \
   https://github.com/kirilldodon2-ux/dodon-flip-cards.git \
   .agents/skills/dodon-flip-cards
 ```
