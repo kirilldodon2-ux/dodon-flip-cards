@@ -79,13 +79,21 @@ function animateCard(button, front, back, fromBack, finished) {
   };
 }
 
+function assertSide(next) {
+  if (next !== 'front' && next !== 'back') throw new TypeError('side must be "front" or "back"');
+  return next;
+}
+
 /**
- * Mount on a native button containing a single image. front/back share framing.
+ * Mount once on a native button containing a single image. front/back share framing.
+ * The image is decorative; pass `description` (an element referenced by the button's
+ * aria-describedby) to expose the current side's alt text to assistive technology.
  * setSide selects a face immediately and never emits onChange.
  */
-export function mountCardFlip({ button, image = button.querySelector('img'), front, back, onChange, canFlip }) {
+export function mountCardFlip({ button, image = button.querySelector('img'), front, back, description, onChange, canFlip }) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const originalPressed = button.getAttribute('aria-pressed');
+  const originalAlt = image.getAttribute('alt');
   let side = 'front';
   let stop;
   button.classList.add('dcf-button');
@@ -98,10 +106,11 @@ export function mountCardFlip({ button, image = button.querySelector('img'), fro
   }
 
   function render(next) {
-    side = next;
+    side = assertSide(next);
     const art = side === 'back' ? back : front;
     image.src = art.src;
-    image.alt = art.alt || '';
+    image.alt = '';
+    if (description) description.textContent = art.alt || '';
     button.setAttribute('aria-pressed', String(side === 'back'));
   }
 
@@ -131,6 +140,7 @@ export function mountCardFlip({ button, image = button.querySelector('img'), fro
 
   return {
     setSide(next) {
+      assertSide(next);
       settle();
       render(next);
     },
@@ -140,6 +150,7 @@ export function mountCardFlip({ button, image = button.querySelector('img'), fro
       motion.removeEventListener('change', reduce);
       button.classList.remove('dcf-button');
       image.classList.remove('dcf-resting');
+      if (originalAlt !== null) image.setAttribute('alt', originalAlt);
       if (originalPressed === null) button.removeAttribute('aria-pressed');
       else button.setAttribute('aria-pressed', originalPressed);
     },

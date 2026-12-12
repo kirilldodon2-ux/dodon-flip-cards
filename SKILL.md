@@ -1,20 +1,26 @@
 ---
 name: dodon-flip-cards
-description: Add or tune a physical web flip for an image with two sides, such as a print, deck or collectible. Use when both sides should feel like one object with thickness, lift and a moving shadow.
+description: Add or tune a physical two-sided web card for image faces such as a print, deck, flashcard or collectible. Use when both sides should behave like one object with thickness, lift and a moving contact shadow. Do not use for cards whose faces contain links, form controls or text the reader needs to select.
 license: MIT
 ---
 
 # Flip Cards with a physical turn
 
-Choose this pattern for two image faces. For a face with links, form controls, or text the reader needs to select, keep the toggle outside and render two semantic panels.
+Choose this pattern for two image faces. For a face with links, form controls, or text the reader needs to select, keep the toggle outside and render two semantic panels instead.
 
 ## Integrate
 
-1. Copy [card-flip.js](card-flip.js) and [card-flip.css](card-flip.css). Follow the structure and module import in [index.html](index.html).
-2. Give the button a stable accessible name and its image a stable aspect ratio. Provide similarly framed artwork and concise alt text for both sides.
-3. Choose `--dcf-radius`, `--dcf-thickness`, and `--dcf-lift` for the object. Preserve one continuous turn with the two faces on the same axis. Do not animate blur. The coarse-pointer example reduces lift and keeps the rotation.
-4. To synchronize a large viewer, read the side from `onChange` and use `setSide('front' | 'back')` to update the thumbnail without emitting a change event. Call `unmount()` on teardown.
+1. Inspect the host project first. If it already has a component, animation or styling architecture, adapt the motion into it instead of adding a parallel abstraction. For a plain page, copy [card-flip.js](card-flip.js) and [card-flip.css](card-flip.css) and follow [index.html](index.html).
+2. Keep every rule in [references/MOTION.md](references/MOTION.md). They define the physical feel; the code is one way to meet them.
+3. Use a native `<button>` with a stable accessible name, such as "Flip card". Keep the images inside it decorative. If the artwork carries meaning, pass a `description` element linked with `aria-describedby`; the component writes the current side's `alt` into it.
+4. Give both sides the same aspect ratio. Choose `--dcf-radius`, `--dcf-thickness` (a few pixels for card stock) and `--dcf-lift` for the object. The edge stops at the corner radius by default.
+5. To synchronize a large viewer, read the side from `onChange` and call `setSide('front' | 'back')` to update without emitting a change. Any other value throws. Call `unmount()` on teardown and mount once per button.
 
 ## Verify
 
-Turn front to back and back to front using click, touch, Enter and Space. Check the narrow profile at half-turn and verify that artwork and shadow stay aligned when both sides settle. Verify that focus stays on the button, the hit target stays fixed, and `aria-pressed` reports the reverse state. Check rapid reactivation and ensure reduced motion switches immediately. Report which engines and physical devices were used.
+- Turn both ways with click, tap, Enter and Space. `aria-pressed` reports the reverse side and focus stays on the button.
+- Pause the turn at 0, 25, 50, 75 and 100 % and check the invariants in MOTION.md: edge-on at 50 %, faces and edge on one axis, lift and shadow follow the arc, same footprint at rest.
+- A second activation during a turn must not start another flight or fire `onChange` twice. Ignoring it is correct.
+- With reduced motion, the side switches instantly and no flight is created.
+- Run [tests/index.html](tests/index.html) through a local server if you changed the component.
+- Report which browser engines and physical devices you used.

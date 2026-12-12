@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Flip Cards cover</title>
+<!-- Repository cover, drawn by card-flip.js itself. Render at 1280x640 with device scale 2; ?t= freezes the middle card that many ms into its 460 ms turn. -->
+<link rel="stylesheet" href="../../card-flip.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 1280px; height: 640px; overflow: hidden; position: relative;
+    background: radial-gradient(ellipse at 70% 20%, #f7f3ec, #ece6dc 75%);
+    color: #161616; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  .copy { position: absolute; left: 64px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .kicker { font-size: 15px; font-weight: 700; letter-spacing: .22em; margin: 0 0 30px; }
+  h1 { margin: 0; font-size: 150px; font-weight: 800; line-height: .82; letter-spacing: -.065em; }
+  h1 span { display: block; }
+  .tag { margin: 34px 0 0; font-size: 20px; letter-spacing: -.01em; }
+
+  .card { position: absolute; width: 330px; }
+  .card .dcf-button { width: 100%; --dcf-radius: 16px; --dcf-thickness: 4px; --dcf-lift: 0px; }
+  .card img { width: 100%; height: auto; aspect-ratio: 5 / 7; display: block; border-radius: 16px; }
+  .card .dcf-button::before { opacity: .22; filter: blur(14px); transform: translate(10px, 18px); }
+  .dcf-edge::before { background: linear-gradient(90deg, #e9e1d3, #f7f2e8 50%, #ddd4c4); }
+  .dcf-face { background: transparent; }
+
+  #a { left: 520px; top: 92px; rotate: -6deg; }
+  #c { left: 900px; top: 70px; rotate: 7deg; }
+  #b { left: 712px; top: 52px; rotate: 2deg; z-index: 2; }
+</style></head>
+<body>
+  <div class="copy">
+    <p class="kicker">DODON WEB SKILLS</p>
+    <h1>Flip <span>Cards</span></h1>
+    <p class="tag">Physical two-sided cards for the web.</p>
+  </div>
+  <div class="card" id="a"><button type="button" aria-label="Card A"><img src="a.svg" alt=""></button></div>
+  <div class="card" id="c"><button type="button" aria-label="Card C"><img src="c.svg" alt=""></button></div>
+  <div class="card" id="b"><button type="button" aria-label="Card B"><img src="b.svg" alt=""></button></div>
+<script type="module">
+  import { mountCardFlip } from '../../card-flip.js';
+  const q = new URLSearchParams(location.search);
+  const T = +(q.get('t') || 175);           // ms into the 460 ms turn
+  for (const [id, front, back] of [['a','a.svg','c.svg'],['c','c.svg','a.svg'],['b','a.svg','b.svg']]) {
+    const button = document.querySelector('#' + id + ' button');
+    mountCardFlip({ button, front: { src: front }, back: { src: back } });
+  }
+  // Freeze card B mid-turn using the component's own animation.
+  const b = document.querySelector('#b button');
+  b.click();
+  for (const anim of b.getAnimations({ subtree: true })) { anim.pause(); anim.currentTime = T; }
+  document.body.dataset.ready = '1';
+</script>
+</body></html>

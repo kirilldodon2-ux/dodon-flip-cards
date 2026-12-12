@@ -1,6 +1,6 @@
 # Flip Cards
 
-![Flip Cards by Dodon Web Skills. A transparent card turns over a brushed metal card on concrete.](media/cover.png)
+![Flip Cards by Dodon Web Skills. Three printed cards; the middle one is caught mid-turn, showing its edge.](media/cover.png)
 
 A physical half-turn for two-sided prints, flashcards, and collectibles. One native button handles click, tap, Enter, and Space. The card lifts, shows its edge, and settles back into the same footprint.
 
@@ -10,7 +10,7 @@ A physical half-turn for two-sided prints, flashcards, and collectibles. One nat
 
 ![Before and after on desktop and touch. The revised card keeps its edge and shadow as it turns.](media/motion.gif)
 
-The component draws the two printable faces and the near edge with the same perspective. Touch uses a lower lift. Reduced motion switches sides immediately.
+The component draws the two printable faces and the near edge with the same perspective. Coarse-pointer devices use a lower lift. Reduced motion switches sides immediately.
 
 ## Run locally
 
@@ -28,28 +28,39 @@ Copy `card-flip.js` and `card-flip.css`. Link the stylesheet and mount the compo
 
 ```html
 <link rel="stylesheet" href="./card-flip.css">
-<button id="print" type="button" aria-label="Show reverse side">
-  <img src="./front.svg" alt="Front artwork" width="220" height="308">
+<button id="print" type="button" aria-label="Flip card" aria-describedby="print-side">
+  <img src="./front.svg" alt="" width="220" height="308">
 </button>
+<span id="print-side" class="visually-hidden"></span>
 <script type="module">
   import { mountCardFlip } from './card-flip.js';
 
   mountCardFlip({
     button: document.querySelector('#print'),
+    description: document.querySelector('#print-side'),
     front: { src: './front.svg', alt: 'Front artwork' },
     back: { src: './back.svg', alt: 'Reverse artwork' },
   });
 </script>
 ```
 
+`visually-hidden` is your project's screen-reader-only utility class.
+
 | API | Behavior |
 | --- | --- |
 | `onChange(side)` | Fires once per accepted user turn with `'front'` or `'back'`. |
 | `canFlip()` | Return `false` to block a turn during a parent transition. |
-| `setSide(side)` | Switch immediately without firing `onChange`. |
+| `description` | Optional element referenced by `aria-describedby`; receives the current side's `alt`. The image itself stays decorative. |
+| `setSide(side)` | Switch immediately without firing `onChange`. Throws on anything but `'front'` or `'back'`. |
 | `unmount()` | Cancel a turn and remove the component's listeners and styles. |
 
-Set `--dcf-radius`, `--dcf-thickness`, and `--dcf-lift` on the button to suit the object. Read `aria-pressed` for the current state. For a face containing links or form inputs, use two semantic panels and a separate toggle.
+Set `--dcf-radius`, `--dcf-thickness`, and `--dcf-lift` on the button to suit the object. The edge stops at the corner radius. Mount once per button. A second activation during a turn is ignored. Read `aria-pressed` for the current state. For a face containing links or form inputs, use two semantic panels and a separate toggle.
+
+## Motion rules and tests
+
+[references/MOTION.md](references/MOTION.md) lists the eight observable properties that make the turn read as one physical card. Agents adapting the skill to another codebase must keep them.
+
+With the local server running, open [localhost:8000/tests/](http://127.0.0.1:8000/tests/) to run the browser tests. They cover state, rapid reactivation, `setSide`, reduced motion and teardown. The page title reads `PASS` when all pass.
 
 ## Install and use with agents
 

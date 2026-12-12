@@ -51,7 +51,7 @@
 .dcf-edge::before {
   content: "";
   position: absolute;
-  inset-block: var(--dcf-edge-inset-y, 2%);
+  inset-block: var(--dcf-edge-inset-y, var(--dcf-radius));
   left: 50%;
   width: var(--dcf-thickness);
   translate: -50% 0;

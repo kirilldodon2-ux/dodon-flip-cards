@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Flip Cards tests</title>
+  <link rel="stylesheet" href="../card-flip.css">
+  <style>body { font: 14px/1.5 ui-monospace, monospace; padding: 1rem; } .pass { color: #176b2c; } .fail { color: #b3261e; } button { width: 100px; }</style>
+</head>
+<body>
+  <h1>Flip Cards tests</h1>
+  <ol id="log"></ol>
+  <div id="sandbox"></div>
+  <script type="module">
+    import { mountCardFlip } from '../card-flip.js';
+
+    const A = '../media/a.svg', B = '../media/b.svg';
+    const log = document.getElementById('log');
+    const realMatchMedia = window.matchMedia.bind(window);
+    let failed = 0;
+
+    function setup({ reduced = false } = {}) {
+      window.matchMedia = query => query.includes('reduced-motion')
+        ? { matches: reduced, media: query, addEventListener() {}, removeEventListener() {} }
+        : realMatchMedia(query);
+      const sandbox = document.getElementById('sandbox');
+      sandbox.innerHTML = '<button type="button" aria-label="Flip card" aria-describedby="d"><img src="' + A + '" alt="Original"></button><span id="d"></span>';
+      const button = sandbox.querySelector('button');
+      const description = sandbox.querySelector('#d');
+      const changes = [];
+      const api = mountCardFlip({
+        button, description,
+        front: { src: A, alt: 'Cobalt wave' },
+        back: { src: B, alt: 'Yellow starburst' },
+        onChange: side => changes.push(side),
+      });
+      window.matchMedia = realMatchMedia;
+      return { button, description, changes, api, image: button.querySelector('img') };
+    }
+
+    function test(name, fn) {
+      const item = document.createElement('li');
+      try { fn(); item.className = 'pass'; item.textContent = 'PASS ' + name; }
+      catch (error) { failed++; item.className = 'fail'; item.textContent = 'FAIL ' + name + ': ' + error.message; }
+      log.append(item);
+    }
+
+    function eq(actual, expected, label) {
+      if (actual !== expected) throw new Error(label + ': expected ' + JSON.stringify(expected) + ', got ' + JSON.stringify(actual));
+    }
+
+    test('mounts on the front side', () => {
+      const t = setup();
+      eq(t.button.getAttribute('aria-pressed'), 'false', 'aria-pressed');
+      eq(t.image.getAttribute('src'), A, 'src');
+      eq(t.image.alt, '', 'decorative image');
+      eq(t.description.textContent, 'Cobalt wave', 'description');
+      t.api.unmount();
+    });
+
+    test('one activation turns once and reports the back', () => {
+      const t = setup();
+      t.button.click();
+      eq(t.changes.join(), 'back', 'onChange');
+      eq(t.button.getAttribute('aria-pressed'), 'true', 'aria-pressed');
+      eq(t.description.textContent, 'Yellow starburst', 'description');
+      eq(t.button.querySelectorAll('.dcf-flight').length, 1, 'one flight');
+      t.api.unmount();
+    });
+
+    test('a second activation during a turn is ignored', () => {
+      const t = setup();
+      t.button.click();
+      t.button.click();
+      t.button.click();
+      eq(t.changes.length, 1, 'onChange calls');
+      eq(t.button.querySelectorAll('.dcf-flight').length, 1, 'flights');
+      t.api.unmount();
+    });
+
+    test('setSide switches without onChange and cancels a turn', () => {
+      const t = setup();
+      t.button.click();
+      t.api.setSide('front');
+      eq(t.changes.length, 1, 'onChange calls');
+      eq(t.button.getAttribute('aria-pressed'), 'false', 'aria-pressed');
+      eq(t.button.querySelectorAll('.dcf-flight').length, 0, 'flights');
+      t.api.unmount();
+    });
+
+    test('setSide rejects anything but front or back', () => {
+      const t = setup();
+      let threw = false;
+      try { t.api.setSide('banana'); } catch (error) { threw = error instanceof TypeError; }
+      eq(threw, true, 'TypeError');
+      eq(t.button.getAttribute('aria-pressed'), 'false', 'state unchanged');
+      t.button.click();
+      eq(t.changes.join(), 'back', 'still flips normally');
+      t.api.unmount();
+    });
+
+    test('reduced motion switches instantly with no flight', () => {
+      const t = setup({ reduced: true });
+      t.button.click();
+      eq(t.button.querySelectorAll('.dcf-flight').length, 0, 'flights');
+      eq(t.button.getAttribute('aria-pressed'), 'true', 'aria-pressed');
+      t.api.unmount();
+    });
+
+    test('unmount removes listeners and restores attributes', () => {
+      const t = setup();
+      t.api.unmount();
+      t.button.click();
+      eq(t.changes.length, 0, 'onChange calls');
+      eq(t.button.hasAttribute('aria-pressed'), false, 'aria-pressed removed');
+      eq(t.image.alt, 'Original', 'alt restored');
+      eq(t.button.classList.contains('dcf-button'), false, 'class removed');
+    });
+
+    document.title = failed ? 'FAIL ' + failed : 'PASS';
+    document.body.dataset.result = document.title;
+  </script>
+</body>
+</html>
