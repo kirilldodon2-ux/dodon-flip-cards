@@ -4,7 +4,7 @@
 
 A physical half-turn for two-sided prints, flashcards, and collectibles. One native button handles click, tap, Enter, and Space. The card lifts, shows its edge, and settles back into the same footprint.
 
-[Read the agent skill](SKILL.md) · [See the demo source](index.html) · [Watch the MP4](media/motion.mp4)
+**[Try the live demo](https://kirilldodon2-ux.github.io/dodon-flip-cards/)** · [Read the agent skill](SKILL.md) · [See the demo source](index.html) · [Watch the MP4](media/motion.mp4)
 
 ## Motion study
 
@@ -20,7 +20,7 @@ From the repository root, run:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [localhost:8000](http://127.0.0.1:8000/). The demo uses local assets and has no build step or runtime dependencies.
+Open [localhost:8000](http://127.0.0.1:8000/), or use the [live demo](https://kirilldodon2-ux.github.io/dodon-flip-cards/) and its [browser tests](https://kirilldodon2-ux.github.io/dodon-flip-cards/tests/). The demo uses local assets and has no build step or runtime dependencies.
 
 ## Use it in your project
 
