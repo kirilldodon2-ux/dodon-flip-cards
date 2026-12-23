@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Flip Cards cover</title>
 <!-- Repository cover, drawn by card-flip.js itself. Render at 1280x640 with device scale 2; ?t= freezes the middle card that many ms into its 460 ms turn. -->
-<link rel="stylesheet" href="../../card-flip.css">
+<link rel="stylesheet" href="../../skills/dodon-flip-cards/card-flip.css">
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; }
@@ -38,7 +38,7 @@
   <div class="card" id="c"><button type="button" aria-label="Card C"><img src="c.svg" alt=""></button></div>
   <div class="card" id="b"><button type="button" aria-label="Card B"><img src="b.svg" alt=""></button></div>
 <script type="module">
-  import { mountCardFlip } from '../../card-flip.js';
+  import { mountCardFlip } from '../../skills/dodon-flip-cards/card-flip.js';
   const q = new URLSearchParams(location.search);
   const T = +(q.get('t') || 175);           // ms into the 460 ms turn
   for (const [id, front, back] of [['a','a.svg','c.svg'],['c','c.svg','a.svg'],['b','a.svg','b.svg']]) {

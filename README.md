@@ -2,9 +2,44 @@
 
 ![Flip Cards by Dodon Web Skills. Three printed cards; the middle one is caught mid-turn, showing its edge.](media/cover.png)
 
-A physical half-turn for two-sided prints, flashcards, and collectibles. One native button handles click, tap, Enter, and Space. The card lifts, shows its edge, and settles back into the same footprint.
+**A skill for Claude Code, Codex, Cursor and other AI agents, and a plain web component without one.** A physical half-turn for two-sided prints, flashcards, and collectibles. One native button handles click, tap, Enter, and Space. The card lifts, shows its edge, and settles back into the same footprint.
 
-**[Try the live demo](https://kirilldodon2-ux.github.io/dodon-flip-cards/)** · [Read the agent skill](SKILL.md) · [See the demo source](index.html) · [Watch the MP4](media/motion.mp4) · [The room of things ↗](https://dodon.one/)
+**[Try the live demo](https://kirilldodon2-ux.github.io/dodon-flip-cards/)** · [Read the agent skill](skills/dodon-flip-cards/SKILL.md) · [See the demo source](index.html) · [Watch the MP4](media/motion.mp4) · [The room of things ↗](https://dodon.one/)
+
+## Install
+
+```sh
+npx skills add kirilldodon2-ux/dodon-flip-cards
+```
+
+It needs Node 22 and asks which of your agents should get the skill. Then ask your agent:
+
+> Add a two-sided print card to this page. Reuse my project's artwork and styles.
+
+> Make our flashcards turn like real card stock, with a visible edge and a moving shadow.
+
+<details>
+<summary>Install without npx: Claude Code plugin, by hand, local models</summary>
+
+**Claude Code plugin**
+
+```
+/plugin marketplace add kirilldodon2-ux/dodon-flip-cards
+/plugin install dodon-flip-cards@dodon-flip-cards
+```
+
+**By hand.** Copy the [skills/dodon-flip-cards](skills/dodon-flip-cards) folder into your project:
+
+| Agent | Where |
+| --- | --- |
+| Claude Code | `.claude/skills/dodon-flip-cards/` |
+| Codex | `.agents/skills/dodon-flip-cards/` |
+| Cursor | `.agents/skills/dodon-flip-cards/` or `.cursor/skills/dodon-flip-cards/` |
+| Claude app | add `dodon-flip-cards.zip` from the [latest release](https://github.com/kirilldodon2-ux/dodon-flip-cards/releases/latest) in the skills settings |
+| Other agents with skills | the folder named in their documentation |
+| Local models and anything else | anywhere, then say "Read dodon-flip-cards/SKILL.md and follow it" |
+
+</details>
 
 ## Motion study
 
@@ -24,7 +59,7 @@ Open [localhost:8000](http://127.0.0.1:8000/), or use the [live demo](https://ki
 
 ## Use it in your project
 
-Copy `card-flip.js` and `card-flip.css`. Link the stylesheet and mount the component on a native button with one image. Give both sides the same aspect ratio and use a stable accessible name.
+Copy [card-flip.js](skills/dodon-flip-cards/card-flip.js) and [card-flip.css](skills/dodon-flip-cards/card-flip.css), or start from the [minimal page](skills/dodon-flip-cards/examples/minimal.html). Link the stylesheet and mount the component on a native button with one image. Give both sides the same aspect ratio and use a stable accessible name.
 
 ```html
 <link rel="stylesheet" href="./card-flip.css">
@@ -58,31 +93,9 @@ Set `--dcf-radius`, `--dcf-thickness`, and `--dcf-lift` on the button to suit th
 
 ## Motion rules and tests
 
-[references/MOTION.md](references/MOTION.md) lists the eight observable properties that make the turn read as one physical card. Agents adapting the skill to another codebase must keep them.
+[MOTION.md](skills/dodon-flip-cards/references/MOTION.md) lists the eight observable properties that make the turn read as one physical card. Agents adapting the skill to another codebase must keep them.
 
 With the local server running, open [localhost:8000/tests/](http://127.0.0.1:8000/tests/) to run the browser tests. They cover state, rapid reactivation, `setSide`, reduced motion and teardown. The page title reads `PASS` when all pass.
-
-## Install and use with agents
-
-From your project's root, install the pinned skill into Codex's project skills folder.
-
-```sh
-mkdir -p .agents/skills
-git clone --branch v1.1.0 --depth 1 \
-  https://github.com/kirilldodon2-ux/dodon-flip-cards.git \
-  .agents/skills/dodon-flip-cards
-```
-
-If you downloaded the release ZIP, extract it into `.agents/skills` for a new installation.
-
-```sh
-mkdir -p .agents/skills
-unzip -n dodon-flip-cards.zip -d .agents/skills
-```
-
-In Codex, invoke `$dodon-flip-cards`. For another Agent Skills client, place the whole skill folder in its configured skills directory. For an agent without skill discovery, point it to the local `SKILL.md` and keep its linked files alongside it.
-
-> Use the Dodon Flip Cards skill to add a two-sided print card to this page. Reuse my project's artwork and styles. Verify click, tap, Enter, Space, and reduced motion.
 
 ## License
 

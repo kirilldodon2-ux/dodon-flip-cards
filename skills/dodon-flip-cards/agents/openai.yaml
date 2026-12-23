@@ -1,0 +1,7 @@
+interface:
+  display_name: "Flip Cards"
+  short_description: "A two-sided card that turns like a real one"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#1f45d8"
+  default_prompt: "Use $dodon-flip-cards: add a two-sided print card to this page. Reuse my project's artwork and styles."

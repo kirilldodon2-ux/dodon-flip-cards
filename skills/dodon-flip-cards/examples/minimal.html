@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flip Cards · Minimal example</title>
+<link rel="stylesheet" href="../card-flip.css">
+<style>
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #e8e6e1; }
+  #print { width: 220px; --dcf-radius: 5%; }
+  #print img { display: block; width: 100%; height: auto; border-radius: 5%; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+<button id="print" type="button" aria-label="Flip card" aria-describedby="print-side">
+  <img src="./front.svg" alt="" width="500" height="700">
+</button>
+<span id="print-side" class="visually-hidden"></span>
+<script type="module">
+  import { mountCardFlip } from '../card-flip.js';
+  mountCardFlip({
+    button: document.querySelector('#print'),
+    description: document.querySelector('#print-side'),
+    front: { src: './front.svg', alt: 'White circle on blue' },
+    back: { src: './back.svg', alt: 'Dark triangle on yellow' },
+  });
+</script>
+</html>

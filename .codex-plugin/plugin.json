@@ -1,0 +1,35 @@
+{
+  "name": "dodon-flip-cards",
+  "version": "1.2.0",
+  "description": "Add a two-sided card for prints, decks and flashcards that turns like a real one, with thickness, lift and a moving shadow.",
+  "author": {
+    "name": "Kirill Dodon",
+    "url": "https://dodon.one"
+  },
+  "homepage": "https://kirilldodon2-ux.github.io/dodon-flip-cards/",
+  "repository": "https://github.com/kirilldodon2-ux/dodon-flip-cards",
+  "license": "MIT",
+  "keywords": [
+    "flip-card",
+    "flashcards",
+    "css-animation",
+    "web-animation",
+    "prints",
+    "accessibility",
+    "web-design"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Flip Cards",
+    "shortDescription": "A two-sided card that turns like a real one",
+    "longDescription": "Add a two-sided card for prints, decks and flashcards that turns like a real one, with thickness, lift and a moving shadow.",
+    "developerName": "Kirill Dodon",
+    "category": "Design",
+    "capabilities": [],
+    "websiteURL": "https://kirilldodon2-ux.github.io/dodon-flip-cards/",
+    "defaultPrompt": [
+      "Add a two-sided print card to this page. Reuse my project's artwork and styles.",
+      "Make our flashcards turn like real card stock, with a visible edge and a moving shadow."
+    ]
+  }
+}
