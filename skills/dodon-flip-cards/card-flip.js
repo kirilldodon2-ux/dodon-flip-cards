@@ -102,9 +102,14 @@ export function mountCardFlip({ button, image = button.querySelector('img'), fro
   image.classList.add('dcf-resting');
 
   function settle() {
-    stop?.();
+    if (!stop) return;
+    stop();
     stop = null;
+    // Show the image at once: read a style before the site's own transition may work again.
+    image.classList.add('dcf-still');
     button.classList.remove('dcf-turning');
+    void getComputedStyle(image).opacity;
+    image.classList.remove('dcf-still');
   }
 
   // srcset beats src, in a <picture> too: it leaves while the back is up and returns with the front.

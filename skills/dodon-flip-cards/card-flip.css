@@ -15,6 +15,7 @@
 .dcf-button:focus-visible { outline: 2px solid #345485; outline-offset: 7px; }
 .dcf-resting { position: relative; display: block; border-radius: var(--dcf-radius); }
 .dcf-turning .dcf-resting { opacity: 0; }
+.dcf-turning .dcf-resting, .dcf-still { transition: none !important; }
 .dcf-resting, .dcf-picture { margin: 0 !important; }
 
 .dcf-flight, .dcf-object, .dcf-shadow, .dcf-face, .dcf-edge {

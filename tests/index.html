@@ -159,6 +159,19 @@
       t.api.unmount();
     });
 
+    await test('a fade on the site\'s images does not play in the turn', async () => {
+      const t = setup({ site: '.card img { transition: all .3s }' });
+      const seen = () => getComputedStyle(t.image).opacity;
+      seen();
+      t.button.click();
+      eq(seen(), '0', 'hidden at once');
+      finish(t);
+      await until(() => !flights(t), 'the card lands');
+      eq(seen(), '1', 'back at once');
+      eq(t.image.className, 'dcf-resting', 'nothing left on the image');
+      t.api.unmount();
+    });
+
     document.getElementById('site').textContent = '';
     document.title = failed ? 'FAIL ' + failed : 'PASS';
     document.body.dataset.result = document.title;
