@@ -2,7 +2,7 @@
 
 ![Flip Cards by Dodon Web Skills. Three printed cards; the middle one is caught mid-turn, showing its edge.](media/cover.png)
 
-**A skill for Claude Code, Codex, Cursor and other AI agents, and a plain web component without one.** A physical half-turn for two-sided prints, flashcards, and collectibles. One native button handles click, tap, Enter, and Space. The card lifts, shows its edge, and settles back into the same footprint.
+**A skill for Claude Code, Codex, Cursor, Antigravity, Copilot, Gemini CLI and other AI agents, and a plain web component without one.** A physical half-turn for two-sided prints, flashcards, and collectibles. One native button handles click, tap, Enter, and Space. The card lifts, shows its edge, and settles back into the same footprint.
 
 **[Try the live demo](https://kirilldodon2-ux.github.io/dodon-flip-cards/)** · [Read the agent skill](skills/dodon-flip-cards/SKILL.md) · [See the demo source](index.html) · [Watch the MP4](media/motion.mp4) · [The room of things ↗](https://dodon.one/)
 
@@ -35,6 +35,7 @@ It needs Node 22 and asks which of your agents should get the skill. Then ask yo
 | Claude Code | `.claude/skills/dodon-flip-cards/` |
 | Codex | `.agents/skills/dodon-flip-cards/` |
 | Cursor | `.agents/skills/dodon-flip-cards/` or `.cursor/skills/dodon-flip-cards/` |
+| Antigravity, GitHub Copilot, Gemini CLI, OpenCode, Windsurf | `.agents/skills/dodon-flip-cards/` |
 | Claude app | add `dodon-flip-cards.zip` from the [latest release](https://github.com/kirilldodon2-ux/dodon-flip-cards/releases/latest) in the skills settings |
 | Other agents with skills | the folder named in their documentation |
 | Local models and anything else | anywhere, then say "Read dodon-flip-cards/SKILL.md and follow it" |
