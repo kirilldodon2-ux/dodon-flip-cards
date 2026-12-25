@@ -90,13 +90,13 @@ Copy [card-flip.js](skills/dodon-flip-cards/card-flip.js) and [card-flip.css](sk
 | `setSide(side)` | Switch immediately without firing `onChange`. Throws on anything but `'front'` or `'back'`. |
 | `unmount()` | Cancel a turn and remove the component's listeners and styles. |
 
-Set `--dcf-radius`, `--dcf-thickness`, and `--dcf-lift` on the button to suit the object. The edge stops at the corner radius. Mount once per button. A second activation during a turn is ignored. Read `aria-pressed` for the current state. For a face containing links or form inputs, use two semantic panels and a separate toggle.
+Set `--dcf-radius`, `--dcf-thickness`, and `--dcf-lift` on the button to suit the object. The edge stops at the corner radius. The image is the card, so the component removes padding from the button and margins from the image. Images with `srcset` or inside `<picture>` work: `back.src` is shown while the back is up. Mount once per button. A second activation during a turn is ignored. Read `aria-pressed` for the current state. For a face containing links or form inputs, use two semantic panels and a separate toggle.
 
 ## Motion rules and tests
 
 [MOTION.md](skills/dodon-flip-cards/references/MOTION.md) lists the eight observable properties that make the turn read as one physical card. Agents adapting the skill to another codebase must keep them.
 
-With the local server running, open [localhost:8000/tests/](http://127.0.0.1:8000/tests/) to run the browser tests. They cover state, rapid reactivation, `setSide`, reduced motion and teardown. The page title reads `PASS` when all pass.
+With the local server running, open [localhost:8000/tests/](http://127.0.0.1:8000/tests/) to run the browser tests. They cover state, rapid reactivation, `setSide`, reduced motion, teardown, `srcset`, late pictures and page styles. The page title reads `PASS` when all pass.
 
 ## License
 
