@@ -9,6 +9,7 @@
 <body>
   <h1>Flip Cards tests</h1>
   <ol id="log"></ol>
+  <style id="site"></style>
   <div id="sandbox"></div>
   <script type="module">
     import { mountCardFlip } from '../skills/dodon-flip-cards/card-flip.js';
@@ -18,12 +19,14 @@
     const realMatchMedia = window.matchMedia.bind(window);
     let failed = 0;
 
-    function setup({ reduced = false } = {}) {
+    // `site` is CSS of a page that is not ours, `picture` is its own markup for the image.
+    function setup({ reduced = false, site = '', picture = '<img src="' + A + '" alt="Original">' } = {}) {
       window.matchMedia = query => query.includes('reduced-motion')
         ? { matches: reduced, media: query, addEventListener() {}, removeEventListener() {} }
         : realMatchMedia(query);
       const sandbox = document.getElementById('sandbox');
-      sandbox.innerHTML = '<button type="button" aria-label="Flip card" aria-describedby="d"><img src="' + A + '" alt="Original"></button><span id="d"></span>';
+      document.getElementById('site').textContent = site;
+      sandbox.innerHTML = '<div class="card"><button type="button" aria-label="Flip card" aria-describedby="d">' + picture + '</button></div><span id="d"></span>';
       const button = sandbox.querySelector('button');
       const description = sandbox.querySelector('#d');
       const changes = [];
@@ -37,9 +40,9 @@
       return { button, description, changes, api, image: button.querySelector('img') };
     }
 
-    function test(name, fn) {
+    async function test(name, fn) {
       const item = document.createElement('li');
-      try { fn(); item.className = 'pass'; item.textContent = 'PASS ' + name; }
+      try { await fn(); item.className = 'pass'; item.textContent = 'PASS ' + name; }
       catch (error) { failed++; item.className = 'fail'; item.textContent = 'FAIL ' + name + ': ' + error.message; }
       log.append(item);
     }
@@ -48,7 +51,15 @@
       if (actual !== expected) throw new Error(label + ': expected ' + JSON.stringify(expected) + ', got ' + JSON.stringify(actual));
     }
 
-    test('mounts on the front side', () => {
+    async function until(ready, label) {
+      for (let i = 0; i < 100; i++) { if (ready()) return; await new Promise(next => setTimeout(next, 20)); }
+      throw new Error('never: ' + label);
+    }
+    const flights = t => t.button.querySelectorAll('.dcf-flight').length;
+    const shows = (t, file) => t.image.complete && t.image.currentSrc === new URL(file, location).href;
+    const finish = t => { for (const turn of t.button.getAnimations({ subtree: true })) turn.finish(); };
+
+    await test('mounts on the front side', () => {
       const t = setup();
       eq(t.button.getAttribute('aria-pressed'), 'false', 'aria-pressed');
       eq(t.image.getAttribute('src'), A, 'src');
@@ -57,7 +68,7 @@
       t.api.unmount();
     });
 
-    test('one activation turns once and reports the back', () => {
+    await test('one activation turns once and reports the back', () => {
       const t = setup();
       t.button.click();
       eq(t.changes.join(), 'back', 'onChange');
@@ -67,7 +78,7 @@
       t.api.unmount();
     });
 
-    test('a second activation during a turn is ignored', () => {
+    await test('a second activation during a turn is ignored', () => {
       const t = setup();
       t.button.click();
       t.button.click();
@@ -77,7 +88,7 @@
       t.api.unmount();
     });
 
-    test('setSide switches without onChange and cancels a turn', () => {
+    await test('setSide switches without onChange and cancels a turn', () => {
       const t = setup();
       t.button.click();
       t.api.setSide('front');
@@ -87,7 +98,7 @@
       t.api.unmount();
     });
 
-    test('setSide rejects anything but front or back', () => {
+    await test('setSide rejects anything but front or back', () => {
       const t = setup();
       let threw = false;
       try { t.api.setSide('banana'); } catch (error) { threw = error instanceof TypeError; }
@@ -98,7 +109,7 @@
       t.api.unmount();
     });
 
-    test('reduced motion switches instantly with no flight', () => {
+    await test('reduced motion switches instantly with no flight', () => {
       const t = setup({ reduced: true });
       t.button.click();
       eq(t.button.querySelectorAll('.dcf-flight').length, 0, 'flights');
@@ -106,7 +117,7 @@
       t.api.unmount();
     });
 
-    test('unmount removes listeners and restores attributes', () => {
+    await test('unmount removes listeners and restores attributes', () => {
       const t = setup();
       t.api.unmount();
       t.button.click();
@@ -116,6 +127,26 @@
       eq(t.button.classList.contains('dcf-button'), false, 'class removed');
     });
 
+    for (const [name, picture, late] of [
+      ['srcset', '<img src="' + A + '" srcset="' + A + ' 1x" alt="Original">'],
+      ['a <picture>', '<picture><source srcset="' + A + '"><img src="' + A + '" alt="Original"></picture>'],
+      ['a srcset from a lazy loader', '<img src="' + A + '" alt="Original">', A + ' 1x'],
+    ]) await test('an image with ' + name + ' shows the back and returns', async () => {
+      const t = setup({ picture });
+      const markup = () => t.button.querySelectorAll('[srcset]').length;
+      if (late) t.image.srcset = late;
+      t.button.click();
+      await until(() => !flights(t) && shows(t, B), 'the back stays up');
+      t.button.click();
+      await until(() => !flights(t) && shows(t, A), 'the front is back');
+      eq(markup(), 1, 'srcset on the front');
+      t.api.setSide('back');
+      await until(() => shows(t, B), 'setSide shows the back');
+      t.api.unmount();
+      eq(markup(), 1, 'srcset after unmount');
+    });
+
+    document.getElementById('site').textContent = '';
     document.title = failed ? 'FAIL ' + failed : 'PASS';
     document.body.dataset.result = document.title;
   </script>

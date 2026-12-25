@@ -96,6 +96,7 @@ export function mountCardFlip({ button, image = button.querySelector('img'), fro
   const originalAlt = image.getAttribute('alt');
   let side = 'front';
   let stop;
+  let held = [];
   button.classList.add('dcf-button');
   image.classList.add('dcf-resting');
 
@@ -105,8 +106,17 @@ export function mountCardFlip({ button, image = button.querySelector('img'), fro
     button.classList.remove('dcf-turning');
   }
 
+  // srcset beats src, in a <picture> too: it leaves while the back is up and returns with the front.
+  function holdSrcset(hold) {
+    for (const [node, srcset] of held) node.setAttribute('srcset', srcset);
+    held = hold ? [image, ...(image.closest('picture')?.querySelectorAll('source') ?? [])]
+      .filter(node => node.hasAttribute('srcset')).map(node => [node, node.getAttribute('srcset')]) : [];
+    for (const [node] of held) node.removeAttribute('srcset');
+  }
+
   function render(next) {
     side = assertSide(next);
+    holdSrcset(side === 'back');
     const art = side === 'back' ? back : front;
     image.src = art.src;
     image.alt = '';
@@ -146,6 +156,7 @@ export function mountCardFlip({ button, image = button.querySelector('img'), fro
     },
     unmount() {
       settle();
+      holdSrcset(false);
       button.removeEventListener('click', flip);
       motion.removeEventListener('change', reduce);
       button.classList.remove('dcf-button');
