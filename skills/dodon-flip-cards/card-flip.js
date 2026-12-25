@@ -1,4 +1,5 @@
-function layer(className, tag = 'span') {
+// A tag of its own, so that rules a page has for `span` never reach the turning card.
+function layer(className, tag = 'dcf-layer') {
   const node = document.createElement(tag);
   node.className = className;
   return node;

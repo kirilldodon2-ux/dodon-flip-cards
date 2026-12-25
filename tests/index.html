@@ -146,6 +146,19 @@
       eq(markup(), 1, 'srcset after unmount');
     });
 
+    await test('page styles do not move the turning card', async () => {
+      const t = setup({ site: '.card span { position: relative; display: inline-block; width: 20px; padding: 9px; background: red } .card button > * { position: relative; inset: auto } .card img { width: 100%; height: auto; margin: 24px 0 } .card button { padding: 12px 20px }' });
+      await until(() => shows(t, A), 'the front has loaded');
+      const box = selector => { const r = t.button.querySelector(selector).getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round).join(' '); };
+      const rest = box('.dcf-resting');
+      t.button.click();
+      for (const turn of t.button.getAnimations({ subtree: true })) { turn.pause(); turn.currentTime = 0; }
+      await until(() => t.button.querySelector('.dcf-front img').complete, 'the turning picture has loaded');
+      eq(box('.dcf-front'), rest, 'the card starts where it rested');
+      eq(box('.dcf-front img'), rest, 'and so does its picture');
+      t.api.unmount();
+    });
+
     document.getElementById('site').textContent = '';
     document.title = failed ? 'FAIL ' + failed : 'PASS';
     document.body.dataset.result = document.title;

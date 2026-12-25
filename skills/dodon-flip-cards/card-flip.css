@@ -4,7 +4,7 @@
   --dcf-lift: 18px;
   position: relative;
   display: block;
-  padding: 0;
+  padding: 0 !important; /* the image is the card: it fills the button */
   border: 0;
   background: transparent;
   color: inherit;
@@ -15,10 +15,12 @@
 .dcf-button:focus-visible { outline: 2px solid #345485; outline-offset: 7px; }
 .dcf-resting { position: relative; display: block; border-radius: var(--dcf-radius); }
 .dcf-turning .dcf-resting { opacity: 0; }
+.dcf-resting, .dcf-picture { margin: 0 !important; }
 
 .dcf-flight, .dcf-object, .dcf-shadow, .dcf-face, .dcf-edge {
-  position: absolute;
-  inset: 0;
+  position: absolute !important;
+  inset: 0 !important;
+  margin: 0 !important;
 }
 
 .dcf-flight { pointer-events: none; }
