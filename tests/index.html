@@ -172,6 +172,26 @@
       t.api.unmount();
     });
 
+    await test('the turned card waits for a picture that is still loading', async () => {
+      const t = setup();
+      let loaded = false;
+      Object.defineProperty(t.image, 'complete', { get: () => loaded });
+      t.image.addEventListener('load', event => { if (event.isTrusted) event.stopImmediatePropagation(); }, true); // the real file is quick
+      const land = async () => { t.button.click(); finish(t); await new Promise(next => setTimeout(next, 60)); };
+      await land();
+      eq(flights(t), 1, 'the turned card stays');
+      await land();
+      eq(t.changes.join(), 'back,front', 'it can be turned back meanwhile');
+      eq(flights(t), 1, 'one card');
+      loaded = true;
+      t.image.dispatchEvent(new Event('load'));
+      eq(flights(t), 0, 'and leaves when the picture is here');
+      t.button.click();
+      t.image.dispatchEvent(new Event('load'));
+      eq(flights(t), 1, 'a late load does not cut the next turn');
+      t.api.unmount();
+    });
+
     document.getElementById('site').textContent = '';
     document.title = failed ? 'FAIL ' + failed : 'PASS';
     document.body.dataset.result = document.title;

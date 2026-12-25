@@ -97,6 +97,7 @@ export function mountCardFlip({ button, image = button.querySelector('img'), fro
   const originalAlt = image.getAttribute('alt');
   let side = 'front';
   let stop;
+  let waiting = false;
   let held = [];
   button.classList.add('dcf-button');
   image.classList.add('dcf-resting');
@@ -105,11 +106,22 @@ export function mountCardFlip({ button, image = button.querySelector('img'), fro
     if (!stop) return;
     stop();
     stop = null;
+    waiting = false;
     // Show the image at once: read a style before the site's own transition may work again.
     image.classList.add('dcf-still');
     button.classList.remove('dcf-turning');
     void getComputedStyle(image).opacity;
     image.classList.remove('dcf-still');
+  }
+
+  // The turn is over, but the picture may still be loading. Until it is here, the image would show the other side.
+  function land() {
+    if (image.complete) return settle();
+    const turn = stop;
+    const show = () => { if (stop === turn) settle(); };
+    waiting = true;
+    image.addEventListener('load', show, { once: true });
+    image.addEventListener('error', show, { once: true });
   }
 
   // srcset beats src, in a <picture> too: it leaves while the back is up and returns with the front.
@@ -131,10 +143,11 @@ export function mountCardFlip({ button, image = button.querySelector('img'), fro
   }
 
   function flip() {
-    if (stop || canFlip?.() === false) return;
+    if ((stop && !waiting) || canFlip?.() === false) return;
+    settle();
     const fromBack = side === 'back';
     if (!motion.matches && typeof button.animate === 'function') {
-      stop = animateCard(button, front, back, fromBack, settle);
+      stop = animateCard(button, front, back, fromBack, land);
       button.classList.add('dcf-turning');
     }
     const next = fromBack ? 'front' : 'back';
